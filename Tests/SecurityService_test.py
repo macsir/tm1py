@@ -187,9 +187,13 @@ class TestSecurityService(unittest.TestCase):
         self.assertEqual(sorted(all_users), sorted(all_clients))
 
     def test_add_user_to_groups(self):
+        self.assertIn(self.group_name1, self.tm1.security.get_groups(self.user_name))
+
         self.tm1.security.add_user_to_groups(self.user_name, (self.group_name2,))
-        user = self.tm1.security.get_user(self.user_name)
-        self.assertIn(self.group_name2, user.groups)
+
+        groups = CaseAndSpaceInsensitiveSet(self.tm1.security.get_groups(self.user_name))
+        self.assertIn(self.group_name1, groups)
+        self.assertIn(self.group_name2, groups)
 
     def test_remove_user_from_group(self):
         self.tm1.security.remove_user_from_group(self.group_name1, self.user_name)
